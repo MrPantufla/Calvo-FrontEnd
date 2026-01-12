@@ -8,35 +8,44 @@ import Carrito from '../../Ventas/Carrito/carrito';
 import Favoritos from '../../Ventas/Favoritos/favoritos';
 import { useDesplegablePerfil } from '../../contextDesplegablePerfil';
 import { useTienda } from '../../contextTienda';
+import { useVariables } from '../../contextVariables';
 
 export default function Header() {
   const navigate = useNavigate();
 
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [sincronizarStatus, setSincronizarStatus] = useState('');
+  const [verificando, setVerificando] = useState(false);
+  const [errorForzando, setErrorForzando] = useState(false);
 
   const location = useLocation();
 
-  const { 
-    hovered, 
-    abrirHover, 
-    cerrarHover, 
-    setAnchoPerfil, 
-    setAnchoCatalogos, 
-    toggleHover 
+  const {
+    hovered,
+    abrirHover,
+    cerrarHover,
+    setAnchoPerfil,
+    setAnchoCatalogos,
+    toggleHover
   } = useDesplegableCatalogos();
 
-  const { 
-    perfilHovered, 
-    abrirPerfil, 
-    cerrarPerfil, 
-    togglePerfil 
+  const {
+    perfilHovered,
+    abrirPerfil,
+    cerrarPerfil,
+    togglePerfil
   } = useDesplegablePerfil();
 
-  const { 
-    mobile, 
-    salirDeTienda 
+  const {
+    mobile,
+    salirDeTienda
   } = useTienda();
+
   const { state } = useAuth();
+
+  const {
+    obtenerToken, backend
+  } = useVariables();
 
   const params = new URLSearchParams(location.search);
 
@@ -61,7 +70,7 @@ export default function Header() {
       params.delete(key);
     }
     salirDeTienda();
-    
+
     window.scrollTo(0, 0);
   };
 
@@ -110,6 +119,97 @@ export default function Header() {
     };
   }, []);
 
+
+  const fetchStatus = async () => {
+    try {
+      const response = await fetch(`${backend}/sincronizarBases/getStatus`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': obtenerToken(),
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.text();
+        setSincronizarStatus(data);
+        return true;
+      } else {
+        console.error('Error obteniendo estado de scheduler');
+        return false;
+      }
+    } catch (error) {
+      console.log('Error desconocido: ', error);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    fetchStatus();
+  }, []);
+
+  const pausarOReanudar = async () => {
+    try {
+      const response = await fetch(`${backend}/sincronizarBases/getPausarOReanudar`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': obtenerToken(),
+        }
+      });
+
+      if (response.ok) {
+        return true;
+      } else {
+        console.error('Error pausando o reanudando la sincronización');
+        return false;
+      }
+    } catch (error) {
+      console.log('Error desconocido: ', error);
+      return false;
+    }
+  }
+
+  const forzarEjecucion = async () => {
+    try {
+      const response = await fetch(`${backend}/sincronizarBases/getEjecutar`, {
+        method: 'GET',
+        headers: {
+          'Authorization': obtenerToken(),
+        }
+      });
+      const data = await response.text();
+
+      setVerificando(true);
+
+      setInterval(() => {
+        setVerificando(false);
+      }, 20000);
+
+      console.log(data);
+    } catch (err) {
+      console.error("Error forzando ejecución:", err);
+      setVerificando(false);
+      setErrorForzando(true);
+    }
+  };
+
+  const verificarCambio = () => {
+    let estadoActual = sincronizarStatus;
+    let intentos = 0;
+    const maxIntentos = 20;
+
+    const intervalId = setInterval(async () => {
+      await fetchStatus();
+      intentos++;
+
+      if (sincronizarStatus !== estadoActual || intentos >= maxIntentos) {
+        clearInterval(intervalId);
+        console.log('Verificación finalizada');
+      }
+    }, 1000);
+  };
+
   return (
     <header className="container-fluid px-0 contenedorPrincipalHeader" id="header" style={headerStyle}>
       <div className="decoracionGris decoracionHeader" style={decoracionStyle}>
@@ -117,9 +217,29 @@ export default function Header() {
       </div>
       <div className="row filaHeader">
         <div className="col-12 col-sm-4 logoContainer columnas">
-          <a href="/" className="logo" >
-            <img className="imagenLogo" src={logo} alt="logo_calvo_aluminios" loading='lazy'/>
-          </a>
+          {(state.userInfo?.tipo_usuario == 'colaborador' || state.userInfo?.tipo_usuario == 'admin') ?
+            (<div className="botonesSincronizar">
+              <button className="sincronizarBases" onClick={() => forzarEjecucion()} disabled={(sincronizarStatus != 'ENABLED') || (verificando == true)}>
+                {errorForzando ? "ERROR" : "SINCRONIZAR BASES"}
+              </button>
+
+              <button className={`${sincronizarStatus == 'PAUSED' ? ('pausado') : (sincronizarStatus == 'ENABLED') ? 'activo' : 'consultando'}`} onClick={() => {pausarOReanudar(); verificarCambio()}}>
+                {sincronizarStatus == 'PAUSED' ?
+                  (<><p>REANUDAR</p> <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="bi bi-play-fill" viewBox="0 0 16 16">
+                    <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" />
+                  </svg></>)
+                  :
+                  (sincronizarStatus == 'ENABLED') ?
+                    <><p>PAUSAR</p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-pause-fill" viewBox="0 0 16 16">
+                      <path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5m5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5" />
+                    </svg></>
+                    : 'CONSULTANDO...'}
+              </button>
+            </div>)
+            :
+            (<a href="/" className="logo" >
+              <img className="imagenLogo" src={logo} alt="logo_calvo_aluminios" loading='lazy' />
+            </a>)}
         </div>
         <div className="col-12 col-sm-8 secciones columnas" style={{ paddingRight: location.pathname === '/tienda' ? '12rem' : '0' }}>
           <div className="seccion" onClick={() => { handleInicioClick(); navigate('/', { replace: true }) }}>
@@ -133,11 +253,6 @@ export default function Header() {
               <p>PREGUNTAS FRECUENTES</p>
             </a>
           )}
-          {/*location.pathname === '/' && (
-            <a href="#quienesSomos" className="seccion">
-              <p>QUIÉNES SOMOS</p>
-            </a>
-          )*/}
           {location.pathname === '/' ? (
             <a href="#contacto" className="seccion">
               <p>CONTACTO</p>

@@ -123,7 +123,7 @@ export default function MapFaq() {
           {"coords": { "lat": -31.580285905673406, "lng": -60.07414714108327 }}, //Cerrito ER
         ],
         "mapOptions": {
-          "center": { "lat": -40.855714176253514, "lng": -58.94998504887988 },
+          "center": { "lat": -29.373218991727057, "lng": -57.67665357864074 },
           "fullscreenControl": true,
           "mapTypeControl": false,
           "streetViewControl": false,

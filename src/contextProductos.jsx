@@ -30,6 +30,7 @@ function ProductosProvider({ children }) {
     const [procesos, setProcesos] = useState([]);
     const [troquelados, setTroquelados] = useState([]);
     const [ofertas, setOfertas] = useState([]);
+    const [busquedaActual, setBusquedaActual] = useState('');
 
     const nuevosColores = new Set();
 
@@ -55,7 +56,7 @@ function ProductosProvider({ children }) {
                         // Si es mayorista y hay precio mayorista, actualizar precio
                         precioFinal = producto.precio_vta2;
                     }
-                    else{
+                    else {
                         //Si es cliente minorista sin zona, se le agrega 15% al precio de ECO
                         if (zona == 'S/ZONA' && producto.tipo_prod == 'PERFIL' && (producto.cod_orig.endsWith('E') || producto.cod_orig.endsWith('ES'))) {
                             precioFinal = precioFinal * 1.15;
@@ -129,8 +130,9 @@ function ProductosProvider({ children }) {
                     }
 
                     acc[el.id] = el;
-
+                    
                     const colorEnMayusculas = el.color.trim().toUpperCase();
+                    
                     nuevosColores.add(colorEnMayusculas);
 
                     return acc;
@@ -276,7 +278,7 @@ function ProductosProvider({ children }) {
         }
 
         try {
-            
+
             const response = await fetch(`${backend}/productosEliminados/${endpoint}`, {
                 method: 'POST',
                 headers: {
@@ -313,7 +315,7 @@ function ProductosProvider({ children }) {
 
     const ocultarPrecio = async (idProducto) => {
         try {
-            
+
             const response = await fetch(`${backend}/ocultarPrecio/post`, {
                 method: 'POST',
                 headers: {
@@ -482,6 +484,31 @@ function ProductosProvider({ children }) {
         });
     }
 
+    const normalize = (str = "") =>
+        String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+
+    const ordenarPorBusqueda = (productos, busquedaActual) => {
+
+        const busquedaSinEspacios = normalize(busquedaActual).replace(/\s+/g, "");
+
+        const score = (detalle = "") => {
+            const detalleSinEspacios = normalize(detalle).replace(/\s+/g, "");
+
+            // 1️⃣ Prioridad máxima: la búsqueda completa está contenida en el detalle sin espacios
+            if (detalleSinEspacios.includes(busquedaSinEspacios)) return Infinity;
+
+            // 2️⃣ Coincidencia parcial al inicio
+            let i = 0;
+            while (i < busquedaSinEspacios.length && i < detalleSinEspacios.length) {
+                if (busquedaSinEspacios[i] !== detalleSinEspacios[i]) break;
+                i++;
+            }
+            return i; // más caracteres coinciden → mayor score
+        };
+
+        return productos.sort((a, b) => score(b.detalle) - score(a.detalle));
+    };
+
     const ordenarProductos = (productos) => {
         switch (ordenamientoActivo) {
             case 'precioAsc':
@@ -496,6 +523,8 @@ function ProductosProvider({ children }) {
                 return ordenarPorCodigoAsc(productos);
             case 'codigoDesc':
                 return ordenarPorCodigoDesc(productos);
+            case 'busqueda':
+                return ordenarPorBusqueda(productos, busquedaActual);
             case 'destacados':
                 return ordenarPorDestacados(productos, productosDestacados);
             default:
@@ -631,7 +660,9 @@ function ProductosProvider({ children }) {
             setOfertas,
             ofertarProducto,
             eliminarOferta,
-            extraerEspesor
+            extraerEspesor,
+            busquedaActual,
+            setBusquedaActual
         }}>
             {children}
         </ProductosContext.Provider>

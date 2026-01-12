@@ -6,13 +6,19 @@ export function BotonesOrdenamiento() {
     const {
         ordenamientoActivo,
         setOrdenamientoActivo,
+        busquedaActual
     } = useProductos();
 
     const {isTablet} = useTienda();
 
     const toggleOrdenar = (prop) => {
         if (prop == ordenamientoActivo) {
-            setOrdenamientoActivo('destacados');
+            if(busquedaActual == ''){
+                setOrdenamientoActivo('destacados');
+            }
+            else{
+                setOrdenamientoActivo('busqueda');
+            }
         }
         else {
             setOrdenamientoActivo(prop);

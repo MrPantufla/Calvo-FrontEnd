@@ -79,7 +79,7 @@ export default function CardPreguntasFrecuentes(args) {
           </div>
 
           <div className={`bodyCardPreguntasFrecuentes ${args.cardActiva == args.id && 'active'}`}>
-            {(args.respuesta == 'mapa' && !dominio.startsWith("http://localhost:3000")) ? (
+            {(args.respuesta == 'mapa') ? (
               <MapFAQ />
             ) : (
               <p>

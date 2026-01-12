@@ -381,7 +381,6 @@ textArea.textoAviso{
   }
   
   .textoAviso{
-    top: 45%;
     max-width: 70%;
     font-size: 2rem;
   }

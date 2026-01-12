@@ -1,5 +1,6 @@
 import { useTienda } from '../../../contextTienda';
 import './informacion.css';
+import MapaDistribuidora from './mapaDistribuidora';
 
 export default function Informacion() {
 
@@ -98,6 +99,7 @@ export default function Informacion() {
                     </div>
                 </div>
             </div>
+            <MapaDistribuidora />
         </div>
     );
 }

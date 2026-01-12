@@ -1,0 +1,13 @@
+.mapaDistribuidora{
+    margin-top: 2rem;
+    margin-right: 2rem;
+    height: 35rem;
+    width: 50rem;
+    max-width: 100%;
+}
+
+@media(max-width: 767px){
+    .mapaDistribuidora{
+        margin: 3rem auto 0 auto;
+    }
+}

@@ -1,4 +1,4 @@
-.contenedorPrincipalHeader{
+.contenedorPrincipalHeader {
     background: linear-gradient(to right, var(--colorPrimario) 3%, var(--colorQuinario) 45%);
 }
 
@@ -7,6 +7,49 @@
     justify-content: right;
     align-items: center;
     width: 65.8%;
+}
+
+.botonesSincronizar {
+    display: flex;
+    flex-direction: row;
+
+    button {
+        border: none;
+        height: 3rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        transition: color 0.2s, background-color 0.2s, scale 0.05s;
+        box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+        margin: 0.2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg{
+            width: 1.1em;
+            height: 1.1em;
+        }
+    }
+
+    button:active:not(:disabled){
+        scale: 0.95;
+    }
+
+    .activo {
+        color: white;
+        background-color: var(--colorRojo);
+        padding-left: 0.5rem;
+    }
+
+    .pausado {
+        color: white;
+        background-color: rgb(37, 173, 37);
+        padding-left: 0.5rem;
+    }
+
+    .sincronizarBases{
+        padding: 0 0.5rem;
+    }
 }
 
 .iconoContainer {
@@ -32,7 +75,7 @@
 }
 
 .perfil::before,
-.perfil::after{
+.perfil::after {
     content: "";
     position: absolute;
     width: 100%;
@@ -55,7 +98,7 @@
     transform: translateX(0%);
 }
 
-.perfil p{
+.perfil p {
     font-weight: bold;
     font-size: 1.7rem;
     text-align: center;
@@ -69,7 +112,7 @@
     overflow: hidden;
 }
 
-.perfil.perfilHovered p{
+.perfil.perfilHovered p {
     color: var(--colorSecundario);
 }
 
@@ -88,7 +131,7 @@
     user-select: none;
 }
 
-.seccion:not(.catalogosYArrow){
+.seccion:not(.catalogosYArrow) {
     cursor: pointer;
 }
 
@@ -128,12 +171,12 @@
 
 .seccion:hover:not(.catalogosYArrow) p,
 .seccion.hovered p,
-.seccion.hovered .catalogosYArrow{
+.seccion.hovered .catalogosYArrow {
     color: white;
     z-index: 1;
 }
 
-.catalogosYArrow{
+.catalogosYArrow {
     position: relative;
 }
 
@@ -157,7 +200,7 @@
     cursor: pointer;
 }
 
-.imagenLogo{
+.imagenLogo {
     object-fit: contain;
     max-height: 100%;
 }
@@ -172,53 +215,52 @@
     z-index: 1;
 }
 
-.decoracionHeader{
+.decoracionHeader {
     position: absolute;
     height: 100%;
 }
 
-.decoracionGris{
+.decoracionGris {
     width: 65%;
     background-color: var(--colorCuaternario);
     display: flex;
     justify-content: right;
 }
 
-.decoracionRoja{
+.decoracionRoja {
     width: 58%;
     background-color: var(--colorRojo);
 }
 
-.misCompras{
+.misCompras {
     cursor: pointer;
 }
 
-.filaHeader{
+.filaHeader {
     justify-content: space-between;
     width: 100%;
 }
 
-@media (max-width: 4096px){
-    .seccion p{
+@media (max-width: 4096px) {
+    .seccion p {
         font-size: 1.7rem;
     }
 }
 
-@media (max-width: 2560px){
-    .seccion p{
+@media (max-width: 2560px) {
+    .seccion p {
         font-size: 1.7rem;
     }
 }
 
-@media (max-width: 1920px){
-    .seccion p{
+@media (max-width: 1920px) {
+    .seccion p {
         font-size: 1.5rem;
     }
 }
 
-@media (max-width: 916px){
-    .seccion p{
+@media (max-width: 916px) {
+    .seccion p {
         font-size: 1.22rem;
-    }   
+    }
 }
-

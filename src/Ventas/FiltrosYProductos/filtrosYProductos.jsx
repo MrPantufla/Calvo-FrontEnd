@@ -29,7 +29,9 @@ export default function FiltrosYProductos() {
     marcasUnicas,
     productosDeProcesosEliminados,
     ofertas,
-    extraerEspesor
+    extraerEspesor,
+    setOrdenamientoActivo,
+    busquedaActual
   } = useProductos();
 
   const {
@@ -132,22 +134,35 @@ export default function FiltrosYProductos() {
     const srubroCumple =
       srubroActivo == null ||
       (marcaActiva ? (srubroActivo && srubroActivo.nombre == p.color) : (srubroActivo && srubroActivo.id == p.srubro));
-      
+
     const buscarPorCodOrig =
       marcasUnicas && marcasUnicas.size > 0 && marcasUnicas.has(p.marca) && p.cod_orig.toString().includes(busqueda);
 
     const buscarPorCodInt =
       marcasUnicas && marcasUnicas.size > 0 && !marcasUnicas.has(p.marca) && p.cod_int.toString().includes(busqueda);
 
-    const buscarPorDetalle = busqueda
-      .split(' ')
-      .every(palabra => p.detalle.toUpperCase().includes(palabra));
+    const normalize = str =>
+      str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+
+    const buscarPorDetalle = (() => {
+      let index = 0;
+      return normalize(busqueda).split(' ').every(palabra => {
+        const detalle = normalize(p.detalle);
+        const pos = detalle.indexOf(palabra, index);
+        if (pos === -1) return false;
+        index = pos + palabra.length;
+        return true;
+      });
+    })();
 
     const eliminado =
       productosEliminados.includes(p.id) && (((busqueda === '') || (buscarPorCodOrig || buscarPorCodInt || buscarPorDetalle)));
 
     const productoDeProcesoEliminado =
-      stipoProceso && productosDeProcesosEliminados.some(prod => prod.includes(p.id + "(" + stipoProceso.id));
+      !!stipoProceso &&
+      productosDeProcesosEliminados.some(
+        prod => prod.startsWith(p.id + "(" + stipoProceso.id)
+      );
 
     if (eliminadosSelected) {
       return eliminado;
