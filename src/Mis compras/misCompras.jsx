@@ -79,6 +79,8 @@ export default function MisCompras() {
         }
     }, [paginar, navigate]);
 
+    console.log(itemsActuales)
+
     return (
         <div className="contenedorPaginaMisCompras">
             <div className={`contenedorPrincipalMisCompras ${historial.length > 0 ? 'noVacio' : 'vacio'}`}>

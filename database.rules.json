@@ -2,70 +2,100 @@
   "rules": {
     ".read": "auth != null",
     ".write": "auth != null",
+
     "bloqueos": {
       ".indexOn": ["ip"]
     },
-    "clientes":{
+
+    "clientes": {
       ".indexOn": ["cuit", "codigo", "id"]
     },
-    "clientes_web":{
+
+    "clientes_web": {
       ".indexOn": ["cuit"]
     },
-    "datosInternosCarrusel":{
+
+    "datosInternosCarrusel": {
       ".indexOn": ["imagen"]
     },
-    "descuentos":{
+
+    "descuentos": {
       ".indexOn": ["cliente"]
     },
-    "direcciones":{
+
+    "direcciones": {
       ".indexOn": ["id_usuario"]
     },
-    "finalizar_compra":{
+
+    "finalizar_compra": {
       ".indexOn": ["id_usuario"]
     },
-    "intentosPago":{
+
+    "intentosPago": {
       ".indexOn": ["id"]
     },
-    "ofertas":{
+
+    "ofertas": {
       ".indexOn": ["idProducto"]
     },
-    "pedidos_web":{
+
+    "pedidos_web": {
+      ".read": true,
       ".indexOn": ["nro_doc", "grupo", "id_usuario", "cliente"]
     },
-    "pedidos_web_temp":{
+
+    "pedidos_web_temp": {
+      ".read": true,
       ".indexOn": ["nro_doc", "grupo", "id_usuario", "cliente"]
     },
-    "pedidos_det_web":{
+
+    "pedidos_det_web": {
+      ".read": true,
       ".indexOn": ["nro_doc", "id_usuario", "id", "grupo"]
     },
-    "precios_ocultos_ecommerce":{
+
+    "pedidos_det_web_temp": {
+      ".read": true,
+      ".indexOn": ["nro_doc", "id_usuario", "id", "grupo"]
+    },
+
+    "precios_ocultos_ecommerce": {
       ".indexOn": ["producto"]
     },
-    "preguntas_frecuentes":{
+
+    "preguntas_frecuentes": {
       ".indexOn": ["id"]
     },
-    "presupuestos":{
+
+    "presupuestos": {
       ".indexOn": ["nro_doc"]
     },
-    "presupuestos_temp":{
+
+    "presupuestos_temp": {
       ".indexOn": ["nro_doc"]
     },
-    "productos_destacados_ecommerce":{
+
+    "productos_destacados_ecommerce": {
       ".indexOn": ["producto"]
     },
-    "productosDeProcesos_eliminados_ecommerce":{
+
+    "productosDeProcesos_eliminados_ecommerce": {
       ".indexOn": ["producto"]
     },
-    "productos_eliminados_ecommerce":{
+
+    "productos_eliminados_ecommerce": {
       ".indexOn": ["producto", "id"]
     },
-    "productos":{
+
+    "productos": {
       ".indexOn": ["cod_int", "id"]
     },
-    "serviciosCorreo":{
+
+    "serviciosCorreo": {
       ".indexOn": ["nombre"]
     },
-    "usuarios":{
+
+    "usuarios": {
       ".indexOn": ["email", "cuit", "id"]
     }
   }

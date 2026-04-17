@@ -357,6 +357,8 @@ const PdfCarrito = forwardRef((props, ref) => {
 
             let producto = productosIndexado[elemento.id];
 
+            console.log(producto)
+
             if (!producto) {
               producto = productosSueltos[elemento.id];
               if (!producto) {
@@ -393,7 +395,7 @@ const PdfCarrito = forwardRef((props, ref) => {
               (producto.rubro != 65 ? (producto.cantidad && elemento.cantidadCarrito ? producto.cantidad * elemento.cantidadCarrito : 0) : elemento.cantidadCarrito)
             );
 
-            const totalProducto = (producto.precio * cantidad).toFixed(2);
+            const totalProducto = (producto.precio * cantidad * ((producto.cod_orig.endsWith("E") && producto.tipo_prod == 'PERFIL') ? producto.cantidad : 1)).toFixed(2);
 
             return (
               <div className="elementosPdf" key={`${elemento.id}-${index}`}>

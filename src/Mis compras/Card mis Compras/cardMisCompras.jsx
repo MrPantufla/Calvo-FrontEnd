@@ -46,9 +46,9 @@ export default function CardMisCompras(args) {
             let precioProvisional = 0;
 
             if (conDescuento && !(producto && producto.tipo_prod === 'PERFIL' && (producto.cod_orig.endsWith('E') || producto.cod_orig.endsWith('ES')))) {
-                precioProvisional = ((currentItem.p_vta * currentItem.cantidad * ((producto && producto.rubro != 85) ? (producto.kg || 1) : 1) + currentItem.precioTroquelado) * 97 / 100);
+                precioProvisional = ((currentItem.p_vta * currentItem.cantidad * ((producto && producto.rubro != 85) ? (producto.kg || 1) : 1) + (currentItem.precioTroquelado * currentItem.cantidad)) * 97 / 100);
             } else {
-                precioProvisional = (currentItem.p_vta * currentItem.cantidad * ((producto && producto.rubro != 85) ? (producto.kg || 1) : 1)  + currentItem.precioTroquelado);
+                precioProvisional = (currentItem.p_vta * currentItem.cantidad * ((producto && producto.rubro != 85) ? (producto.kg || 1) : 1)  + (currentItem.precioTroquelado * currentItem.cantidad));
             }
 
             if (producto) {

@@ -107,7 +107,7 @@ export default function FiltrosYProductos() {
       (rubroActivo && (
         rubroActivo.id == 'Perfiles' && (marcasUnicas.has(p.marca)) || (marcaActiva && marcaActiva.items.includes(p.marca)) ||
         rubroActivo.id == 'Maquinas' && (p.tipo_prod == 'MAQUINAS' || p.tipo_prod == 'PUNTUAL') && p.rubro == 39 ||
-        rubroActivo.id == 'Herramientas' && p.tipo_prod == 'ACCESORIO' && p.rubro == 39 ||
+        rubroActivo.id == 'Herramientas' && (p.tipo_prod == 'ACCESORIO' || p.tipo_prod == 'HERRAMIENTAS') && p.rubro == 39 ||
         rubroActivo.id == 'Accesorios' && p.rubro == 8 ||
         rubroActivo.id == 'Automatismos' && p.rubro == 12 ||
         rubroActivo.id == 'Chapas' && p.rubro == 85 ||
