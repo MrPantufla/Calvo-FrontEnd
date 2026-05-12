@@ -24,6 +24,7 @@ export default function Catalogos() {
         >
             <div className="descargarCatalogosContainer">
                 <a onClick={() => handleDownload('Catálogo Perfiles Calvo')}>PERFILES</a>
+                <a onClick={() => handleDownload('Catálogo Perfiles ECO Calvo')}>PERFILES ECO</a>
                 <a onClick={() => handleDownload('Catálogo Accesorios Calvo')}>ACCESORIOS</a>
             </div>
         </div>

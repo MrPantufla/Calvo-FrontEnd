@@ -2,7 +2,7 @@
     background-color: var(--colorSecundario);
     z-index: 101;
     position: fixed;
-    width: calc(var(--widthCatalogos) - 2.7rem);
+    width: calc(var(--widthCatalogos) - 2.8rem);
     border: none;
     overflow: hidden;
     height: 0;
@@ -10,16 +10,18 @@
     transition-delay: 0s;
     top: 6.1rem;
     box-shadow: 0px 2px 11px 0px rgba(122, 122, 122, 0.3);
+    interpolate-size: allow-keywords;
 }
 
 .desplegableCatalogos:hover,
 .desplegableCatalogos.open {
-    height: 7.5rem;
+    height: auto;
     transition-delay: 0.18s;
 }
 
 .descargarCatalogosContainer{
-    padding-top: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
     display: flex;
     flex-direction: column;
 }
@@ -51,7 +53,7 @@
 
 @media (max-width: 1920px){
     .desplegableCatalogos {
-        right: calc(var(--rightAnchoPerfil) - 1.6rem + 10rem);
+        right: calc(var(--rightAnchoPerfil) - 1.8rem + 10rem);
     }
 }
 

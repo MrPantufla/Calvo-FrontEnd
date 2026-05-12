@@ -168,6 +168,7 @@ export default function HeaderMobile() {
                                         </div>
                                         <div className="bodyElemento">
                                             <p onClick={() => handleDownload('Catálogo Perfiles Calvo')}>PERFILES</p>
+                                            <p onClick={() => handleDownload('Catálogo Perfiles ECO Calvo')}>PERFILES ECO</p>
                                             <p onClick={() => handleDownload('Catálogo Accesorios Calvo')}>ACCESORIOS</p>
                                         </div>
                                     </div>

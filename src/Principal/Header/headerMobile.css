@@ -135,7 +135,7 @@
     flex-direction: column;
     overflow: hidden;
     justify-content: left;
-    padding-top: 0.5rem;
+    padding-top: 0.8rem;
 }
 
 .elemento.catalogos svg{
@@ -145,11 +145,11 @@
 }
 
 .elemento.catalogos p{
-    height: 6rem;
+    height: 5rem;
 }
 
 .elemento.catalogos.open{
-    height: 17.8rem;
+    height: 19.5rem;
 }
 
 .elemento.catalogos:active{
