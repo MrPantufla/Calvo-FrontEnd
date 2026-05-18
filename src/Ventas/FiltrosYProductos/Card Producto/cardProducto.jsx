@@ -505,6 +505,9 @@ export default function CardProducto(args) {
             {tipo_prod == 'PERFIL' ? (
               `PRECIO${referencia ?
                 ' UNITARIO' : ''
+              }
+              ${!mayorista ?
+                ' MINORISTA ' : ''
               } 
               APROXIMADO: `
             ) : (
