@@ -511,7 +511,9 @@ export default function CardProducto(args) {
               } 
               APROXIMADO: `
             ) : (
-              `PRECIO: `
+              `PRECIO${!mayorista ?
+                ' MINORISTA: ' : ':'
+              } `
             )}
 
             {ofertas.some(o => o.idProducto === idParaUsar) ? (
