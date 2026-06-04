@@ -97,7 +97,11 @@ input::placeholder, textarea::placeholder {
 }
 
 .enviarFormulario.enviado{
-    background-color: #f39c9c;
+    background-color: #51a34d;   
+}
+
+.enviarFormulario.enviado:hover{
+    transform: none;
 }
 
 .enviarFormulario p{
