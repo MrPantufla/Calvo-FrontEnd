@@ -7,7 +7,8 @@ export default function Inscripto() {
 
     const {
         confirmarCompra,
-        setCarritoAbierto
+        setCarritoAbierto,
+        procesandoPedido
     } = useCarrito();
 
     const {
@@ -153,7 +154,7 @@ export default function Inscripto() {
                 <button
                     onClick={(e) => confirmar(e)}
                     className="confirmarBoton"
-                    disabled={metodoPago == 'tarjeta' ? (primerosDigitos.length != 2 || ultimoDigito.length != 1) : (cuit.length != 11)}
+                    disabled={metodoPago == 'tarjeta' ? (primerosDigitos.length != 2 || ultimoDigito.length != 1) : (cuit.length != 11) || procesandoPedido}
                 >
                     {metodoPago == 'tarjeta' ? 'Pagar y confirmar pedido' : 'Confirmar pedido'}
                 </button>

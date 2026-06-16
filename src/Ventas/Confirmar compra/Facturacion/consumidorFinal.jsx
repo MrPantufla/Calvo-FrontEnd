@@ -29,6 +29,7 @@ export default function ConsumidorFinal() {
 
     const {
         confirmarCompra,
+        procesandoPedido
     } = useCarrito();
 
     const confirmar = (e) => {
@@ -115,7 +116,7 @@ export default function ConsumidorFinal() {
                 <button
                     onClick={(e) => confirmar(e)}
                     className="confirmarBoton"
-                    disabled={camposVacios}
+                    disabled={camposVacios || procesandoPedido}
                 >
                     {metodoPago == 'tarjeta' ? 'Pagar y confirmar pedido' : 'Confirmar pedido'}
                 </button>

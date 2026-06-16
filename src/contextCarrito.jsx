@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { useProductos } from './contextProductos';
 import { useAuth } from './contextLogin';
 import { useVariables } from './contextVariables';
@@ -67,6 +67,9 @@ function CarritoProvider({ children }) {
   const [pdfRef, setPdfRef] = useState(null);
   const [elementosPdf, setElementosPdf] = useState([]);
   const [totalPdf, setTotalPdf] = useState(0);
+  const [procesandoPedido, setProcesandoPedido] = useState(false);
+
+  const procesandoPedidoRef = useRef(false);
 
   const extraerProducto = (cadena) => {
     const cadenaConvertida = cadena.toString();
@@ -290,25 +293,35 @@ function CarritoProvider({ children }) {
       new Date().toISOString()
     );
 
-    if (elementos.length <= 0) {
-      return false;
+    if (procesandoPedidoRef.current) {
+      return;
     }
+
+    if (elementos.length <= 0) {
+      return;
+    }
+
+    procesandoPedidoRef.current = true;
+    setProcesandoPedido(true);
 
     setRespuestaRecibida(false);
     setCompraRealizadaAbierto(true);
 
-    const nuevosElementos = elementos.map(({ id, cantidadCarrito }) => ({ id, cantidadCarrito }));
+    const nuevosElementos = elementos.map(({ id, cantidadCarrito }) => ({
+      id,
+      cantidadCarrito
+    }));
 
     const direccion = {
-      domicilio: domicilio,
-      cp: cp,
-      localidad: localidad,
-      provincia: provincia
+      domicilio,
+      cp,
+      localidad,
+      provincia
     };
 
     let pagoCompleto = null;
 
-    if (metodoPago == 'tarjeta') {
+    if (metodoPago === 'tarjeta') {
       pagoCompleto = {
         datosTarjeta: {
           AñoVencimiento: anioCaducidad.toString(),
@@ -316,9 +329,16 @@ function CarritoProvider({ children }) {
           CodigoTarjeta: codigoSeguridad.toString(),
           DocumentoTitular: dni.toString(),
           Email: state.userInfo.email,
-          FechaNacimientoTitular: diaNacimiento.toString() + mesNacimiento.toString() + anioNacimiento.toString(),
+          FechaNacimientoTitular:
+            diaNacimiento.toString() +
+            mesNacimiento.toString() +
+            anioNacimiento.toString(),
           NumeroPuertaResumen: "0",
-          NumeroTarjeta: numeroTarjeta1.toString() + numeroTarjeta2.toString() + numeroTarjeta3.toString() + numeroTarjeta4.toString(),
+          NumeroTarjeta:
+            numeroTarjeta1.toString() +
+            numeroTarjeta2.toString() +
+            numeroTarjeta3.toString() +
+            numeroTarjeta4.toString(),
           TipoDocumento: "DNI",
           TitularTarjeta: nombreYApellido,
         },
@@ -326,19 +346,25 @@ function CarritoProvider({ children }) {
         AceptTerminosyCondiciones: true,
         CantidadCuotas: 1,
         IPCliente: "",
-        MedioPagoId: tipoTarjeta == 'credito' ? 8 : 9
-      }
+        MedioPagoId: tipoTarjeta === 'credito' ? 8 : 9
+      };
     }
 
     const carritoRequest = {
       carritoJson: JSON.stringify(nuevosElementos),
-      direccion: direccion,
+      direccion,
       facturacion: datosPedido,
-      pagoCompleto: pagoCompleto,
-      metodoPago: metodoPago
+      pagoCompleto,
+      metodoPago
     };
 
     setRespuestaCompra("Almacenando pedido...");
+
+    console.log(
+      "ENVIANDO POST PEDIDO",
+      new Date().toISOString(),
+      carritoRequest
+    );
 
     fetch(`${backend}/carrito/postPedido`, {
       method: 'POST',
@@ -364,8 +390,12 @@ function CarritoProvider({ children }) {
       })
       .catch(error => {
         console.error('Error:', error);
+      })
+      .finally(() => {
+        procesandoPedidoRef.current = false;
+        setProcesandoPedido(false);
       });
-  }
+  };
 
   useEffect(() => {
     if (state.logueado && state.userInfo.cantidades_carrito) {
@@ -451,7 +481,8 @@ function CarritoProvider({ children }) {
       elementosPdf,
       setElementosPdf,
       totalPdf,
-      setTotalPdf
+      setTotalPdf,
+      procesandoPedido
     }}>
       {children}
     </CarritoContext.Provider>

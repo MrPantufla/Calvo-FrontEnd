@@ -16,7 +16,8 @@ export default function FinalizarPedido() {
     } = useVariables();
 
     const {
-        precioTotal
+        precioTotal,
+        procesandoPedido
     } = useCarrito();
 
     const {
@@ -162,7 +163,7 @@ export default function FinalizarPedido() {
                 </div>
 
                 <div className="contenedorConfirmarBoton">
-                    <button onClick={(e) => confirmar(e)} className="confirmarBoton">Pagar y realizar pedido</button>
+                    <button onClick={(e) => confirmar(e)} className="confirmarBoton" disabled={procesandoPedido}>Pagar y realizar pedido</button>
                 </div>
             </div>
         </div>

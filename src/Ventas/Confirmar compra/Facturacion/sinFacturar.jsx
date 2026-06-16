@@ -15,6 +15,7 @@ export default function SinFacturar() {
 
     const {
         confirmarCompra,
+        procesandoPedido
     } = useCarrito();
 
     const confirmar = (e, datosPedido) => {
@@ -29,7 +30,7 @@ export default function SinFacturar() {
     }
 
     return (
-        <div className="contenedorConfirmarBoton">
+        <div className="contenedorConfirmarBoton" disabled={procesandoPedido}>
             <button onClick={(e) => confirmar(e, 'Sin facturar')} className="confirmarBoton">{metodoPago == 'tarjeta' ? 'Pagar y confirmar pedido' : 'Confirmar pedido'}</button>
         </div>
     );
