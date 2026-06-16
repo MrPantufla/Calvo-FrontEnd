@@ -562,7 +562,7 @@ export default function Tarjeta() {
                     className="confirmarBoton"
                     disabled={camposVacios}
                 >
-                    Confirmar
+                    Continuar
                 </button>
             </div>
         </>

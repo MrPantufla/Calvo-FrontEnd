@@ -38,7 +38,7 @@ export default function Sucursal(args) {
                 <input id="inputSucursal" type="text" value={codigoSucursal} onChange={(e) => setCodigoSucursal(e.target.value)} />
             </div>
             <div className="contenedorConfirmarBoton">
-                {<button className="confirmarBoton" onClick={() => confirmar()}>Confirmar</button>}
+                {<button className="confirmarBoton" onClick={() => confirmar()}>Continuar</button>}
             </div>
         </div>
     );

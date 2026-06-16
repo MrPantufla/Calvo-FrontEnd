@@ -281,7 +281,7 @@ export default function Domicilio() {
                         (tipoEnvio == 'transportePropio')
                     )}
                 >
-                    Confirmar
+                    Continuar
                 </button>
             </div>
         </div>

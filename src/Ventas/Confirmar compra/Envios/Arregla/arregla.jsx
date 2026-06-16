@@ -37,7 +37,7 @@ export default function Arregla() {
                 <span> </span>con ventas luego de hacer el pedido para coordinar la entrega
             </p>
             <div className="contenedorConfirmarBoton">
-                <button className="confirmarBoton" onClick={() => confirmar()}>Confirmar</button>
+                <button className="confirmarBoton" onClick={() => confirmar()}>Continuar</button>
             </div>
         </div>
     );

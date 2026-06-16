@@ -34,7 +34,7 @@ export default function Retira() {
         <div className="contenedorPrincipalRetira">
             <p className="aclaracionesConfirmarCompra">-Podes pasar a retirar tu mercadería de lunes a viernes de 7:00 a 12:00 o de 15:00 a 19:00</p>
             <div className="contenedorConfirmarBoton">
-                <button onClick={() => confirmar()} className="confirmarBoton">Confirmar</button>
+                <button onClick={() => confirmar()} className="confirmarBoton">Continuar</button>
             </div>
         </div>
 

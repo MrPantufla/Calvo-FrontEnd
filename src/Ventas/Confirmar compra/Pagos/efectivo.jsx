@@ -14,7 +14,7 @@ export default function Efectivo() {
 
     return (
         <div className="contenedorConfirmarBoton">
-            <button className="confirmarBoton" onClick={() => confirmar()}>Confirmar</button>
+            <button className="confirmarBoton" onClick={() => confirmar()}>Continuar</button>
         </div>
     );
 }
