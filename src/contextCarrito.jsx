@@ -285,6 +285,11 @@ function CarritoProvider({ children }) {
   }, [elementos]);
 
   const confirmarCompra = (datosPedido) => {
+    console.log(
+      "CONFIRMAR COMPRA",
+      new Date().toISOString()
+    );
+
     if (elementos.length <= 0) {
       return false;
     }
@@ -335,21 +340,6 @@ function CarritoProvider({ children }) {
 
     setRespuestaCompra("Almacenando pedido...");
 
-    /*
-    ({ formData }) => {
-              return fetch('/process_payment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
-              })
-                .then((res) => res.json())
-                .then((res) => console.log(res))
-                .catch((err) => console.error(err));
-            }
-                */
-
-    //suscribirRespuestas();
-
     fetch(`${backend}/carrito/postPedido`, {
       method: 'POST',
       headers: {
@@ -376,35 +366,6 @@ function CarritoProvider({ children }) {
         console.error('Error:', error);
       });
   }
-
-  /*const suscribirRespuestas = () => {
-    const token = encodeURIComponent(obtenerToken());
-    console.log("Iniciando suscripción SSE con token:", token);
-
-    const eventSource = new EventSource(`${backend}/mensajes/subscribe?token=${token}`);
-
-    eventSource.onopen = () => {
-      console.log("Conexión SSE establecida correctamente.");
-    };
-
-    eventSource.onmessage = (event) => {
-      console.log("Mensaje recibido:", event.data);
-      setRespuestaCompra(event.data);
-    };
-
-    eventSource.onerror = (error) => {
-      console.error("Error en SSE:", error);
-      eventSource.close();
-      console.log("Conexión SSE cerrada por error.");
-    };
-
-    // Limpieza: cierra la conexión al desmontar el componente
-    return () => {
-      console.log("Cerrando conexión SSE.");
-      eventSource.close();
-      setRespuestaCompra('');
-    };
-  };*/
 
   useEffect(() => {
     if (state.logueado && state.userInfo.cantidades_carrito) {
