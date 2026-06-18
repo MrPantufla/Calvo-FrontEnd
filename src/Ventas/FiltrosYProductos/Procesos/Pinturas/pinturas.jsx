@@ -155,7 +155,7 @@ export default function Pinturas(args) {
     const mensajeSimilMaderaYMicrotexturadaChapas = () => {
         return (
             <h1 className="textoComunicateConNosotros textoProcesos">
-                Las pinturas listadas corresponden a la pintura para 1 cara
+                Los artículos listados corresponden a la pintura para 1 cara
             </h1>
         )
     }
