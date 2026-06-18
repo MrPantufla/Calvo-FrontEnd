@@ -6,7 +6,7 @@
 }
 
 .tiposProcesoContainer{
-    height: 100%;
+    height: calc(100% - 5.5rem);
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -149,7 +149,7 @@
     background-color: rgba(255, 255, 255, 50%);
 }
 
-.textoComunicateConNosotros.textoProcesos{
+.textoComunicateConNosotros{
     width: calc(100% - 1rem);
     margin: 1rem auto 0 auto;
     background-color: var(--colorRojo);
@@ -157,6 +157,12 @@
     text-align: center;
     font-weight: 500;
     max-height: 3rem;
+}
+
+.textoComunicateConNosotros.textoInicio{
+    width: 100%;
+    max-height: none;
+    margin: 1rem auto 0.5rem auto;
 }
 
 .rowConTexto{

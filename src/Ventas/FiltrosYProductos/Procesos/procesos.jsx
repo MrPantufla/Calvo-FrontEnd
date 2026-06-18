@@ -31,15 +31,20 @@ export default function Procesos(args) {
     return (
         <div className="contenedorPrincipalProcesos">
             {tipoProceso == null ?
-                (<div className="tiposProcesoContainer">
-                    <div className={`tipoProceso anodizados ${!isTablet ? 'desktop' : 'tablet'}`} onClick={() => setTipoProceso('anodizados')}>
-                        <h1><span className="poligono" />Anodizados</h1>
-                    </div>
+                (<>
+                    <h1 className="textoComunicateConNosotros textoInicio">
+                        <span style={{ color: 'white' }}>¡IMPORTANTE!</span> Es posible que algunos artículos no se encuentren en stock y el pedido conlleve una demora. Nos comunicaremos una vez realizado el pedido para informar al respecto
+                    </h1>
+                    <div className="tiposProcesoContainer">
+                        <div className={`tipoProceso anodizados ${!isTablet ? 'desktop' : 'tablet'}`} onClick={() => setTipoProceso('anodizados')}>
+                            <h1><span className="poligono" />Anodizados</h1>
+                        </div>
 
-                    <div className={`tipoProceso pinturas ${!isTablet ? 'desktop' : 'tablet'}`} onClick={() => setTipoProceso('pinturas')}>
-                        <h1><span className="poligono" />Pinturas</h1>
+                        <div className={`tipoProceso pinturas ${!isTablet ? 'desktop' : 'tablet'}`} onClick={() => setTipoProceso('pinturas')}>
+                            <h1><span className="poligono" />Pinturas</h1>
+                        </div>
                     </div>
-                </div>)
+                </>)
                 :
                 (<>
                     {(stipoProceso && stipoProceso.detalle.includes("M2") && tipoProceso == 'anodizados' && !acabado) && (
@@ -48,7 +53,7 @@ export default function Procesos(args) {
                         </h1>
                     )}
                     {(tipoProceso == 'pinturas' && !stipoProceso) && (
-                        <Pinturas itemsActuales={args.itemsActuales} procesos={procesos} />   
+                        <Pinturas itemsActuales={args.itemsActuales} procesos={procesos} />
                     )}
                     {(tipoProceso && (tipoProceso == 'pinturas' ? (categoriaSeleccionadaPinturas && stipoProceso) : true)) && (
                         <div className={`row rowProductos ${((stipoProceso && stipoProceso.detalle.includes("M2") && !acabado) || (tipoProceso == 'pinturas' && !stipoProceso)) ? 'rowConTexto' : 'rowSinTexto'}`}>
